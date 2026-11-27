@@ -101,6 +101,13 @@ figure.main figcaption { background: var(--acc); color: var(--ink); font-size: 1
 li { position: relative; padding-left: 24px; margin-bottom: 6px; }
 li::before { content: "\2192"; position: absolute; left: 0; color: var(--acc); font-weight: 700; }
 
+.stage { position: relative; border-top: 3px solid var(--ink); }
+.edge { position: absolute; top: 50%; z-index: 2; width: 54px; height: 54px; margin-top: -27px; border: 3px solid var(--ink); background: var(--acc); color: var(--ink); font: 24px 'Archivo Black',sans-serif; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.edge.l { left: -27px; } .edge.r { right: -27px; }
+.edge:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
+.edge:disabled { display: none; }
+@media (max-width: 1240px) { .edge.l { left: 8px; } .edge.r { right: 8px; } }
+@media (max-width: 820px) { .edge { top: 0; margin-top: calc(28% - 27px); width: 46px; height: 46px; } }
 /* experience */
 .job { display: grid; grid-template-columns: 190px 1fr; column-gap: 28px; padding: 18px 0; border-top: 1px solid var(--rule); }
 .job:first-of-type { border-top: 0; padding-top: 0; }
@@ -197,6 +204,15 @@ footer .btn:hover { box-shadow: 5px 5px 0 var(--paper); }
 <section id="portfolio">
   <div class="label"><i>02</i><h2>Portfolio</h2></div>
   <div class="mag">
+    <div class="ctrl">
+      <button class="arrow" id="prev" aria-label="Previous project">&larr;</button>
+      <div class="tabs" id="tabs"></div>
+      <div class="count"><b id="cur">01</b>/ <span id="tot">04</span></div>
+      <button class="arrow" id="next" aria-label="Next project">&rarr;</button>
+    </div>
+    <div class="stage">
+    <button class="edge l" id="eprev" aria-label="Previous project">&larr;</button>
+    <button class="edge r" id="enext" aria-label="Next project">&rarr;</button>
     <div class="track" id="track">
 
       <article class="page" data-name="Jailbreak">
@@ -281,11 +297,6 @@ footer .btn:hover { box-shadow: 5px 5px 0 var(--paper); }
       </article>
 
     </div>
-    <div class="ctrl">
-      <button class="arrow" id="prev" aria-label="Previous project">&larr;</button>
-      <div class="tabs" id="tabs"></div>
-      <div class="count"><b id="cur">01</b>/ <span id="tot">04</span></div>
-      <button class="arrow" id="next" aria-label="Next project">&rarr;</button>
     </div>
   </div>
 </section>
@@ -394,12 +405,13 @@ footer .btn:hover { box-shadow: 5px 5px 0 var(--paper); }
   var sync = function () {
     var i = index();
     cur.textContent = pad(i + 1);
-    prev.disabled = i === 0;
-    next.disabled = i === pages.length - 1;
+    prev.disabled = eprev.disabled = i === 0;
+    next.disabled = enext.disabled = i === pages.length - 1;
     tabs.querySelectorAll('button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
   };
-  prev.addEventListener('click', function () { go(index() - 1); });
-  next.addEventListener('click', function () { go(index() + 1); });
+  var eprev = document.getElementById('eprev'), enext = document.getElementById('enext');
+  [prev, eprev].forEach(function (b) { b.addEventListener('click', function () { go(index() - 1); }); });
+  [next, enext].forEach(function (b) { b.addEventListener('click', function () { go(index() + 1); }); });
   track.addEventListener('scroll', function () { requestAnimationFrame(sync); });
   window.addEventListener('resize', sync);
   document.addEventListener('keydown', function (e) {
