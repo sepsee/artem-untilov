@@ -63,17 +63,9 @@ section { padding-top: clamp(34px, 6vw, 64px); scroll-margin-top: 56px; }
 
 /* portfolio: magazine slider */
 .mag { border: 3px solid var(--ink); background: #fbf8f1; }
-.track { display: grid; perspective: 4200px; perspective-origin: 30% 50%; }
-.page { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; position: relative; background: #fbf8f1;
-  transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform;
-  transition: transform .95s cubic-bezier(.55,.06,.25,1), box-shadow .95s, visibility 0s 0s; }
-.page::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .95s;
-  background: linear-gradient(90deg, rgba(17,17,17,0) 35%, rgba(17,17,17,.6) 100%); }
-.page.turned { transform: rotateY(-97deg); visibility: hidden; pointer-events: none; box-shadow: 40px 0 60px rgba(0,0,0,.35);
-  transition: transform .95s cubic-bezier(.55,.06,.25,1), box-shadow .95s, visibility 0s .95s; }
-.page.turned::after { opacity: 1; }
-.stage.flipping { z-index: 5; }
-@media (prefers-reduced-motion: reduce) { .page, .page.turned, .page::after { transition: none; } }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.page { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; display: flex; flex-direction: column; }
 .media { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; aspect-ratio: 8 / 3; background: var(--ink); border-bottom: 3px solid var(--ink); min-width: 0; }
 figure { position: relative; overflow: hidden; background: var(--ink); min-height: 0; }
 figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -112,7 +104,6 @@ li { position: relative; padding-left: 24px; margin-bottom: 6px; }
 li::before { content: "\2192"; position: absolute; left: 0; color: var(--acc); font-weight: 700; }
 
 .stage { position: relative; border-top: 3px solid var(--ink); }
-.edge { z-index: 30 !important; }
 .edge { position: absolute; top: 0; z-index: 2; width: 54px; height: 54px; margin-top: calc(18.75% - 27px); border: 3px solid var(--ink); background: var(--acc); color: var(--ink); font: 24px 'Archivo Black',sans-serif; cursor: pointer; transition: transform .12s, box-shadow .12s; }
 .edge.l { left: -27px; } .edge.r { right: -27px; }
 .edge:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink); }
@@ -405,74 +396,49 @@ footer .btn:hover { box-shadow: 5px 5px 0 var(--paper); }
 <script>
 (function () {
   var track = document.getElementById('track');
-  var stage = track.parentNode;
-  var pages = Array.prototype.slice.call(track.querySelectorAll('.page'));
+  var pages = track.querySelectorAll('.page');
   var tabs = document.getElementById('tabs');
   var prev = document.getElementById('prev'), next = document.getElementById('next');
-  var eprev = document.getElementById('eprev'), enext = document.getElementById('enext');
-  var curEl = document.getElementById('cur');
+  var cur = document.getElementById('cur');
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var cur = 0, timer;
   document.getElementById('tot').textContent = pad(pages.length);
+  var go = function (i) { track.scrollTo({ left: i * track.clientWidth }); };
   pages.forEach(function (p, i) {
-    p.style.zIndex = pages.length - i;
     var b = document.createElement('button');
     b.innerHTML = '<i>' + pad(i + 1) + '</i><span>' + p.dataset.name + '</span>';
     b.addEventListener('click', function () { go(i); });
     tabs.appendChild(b);
   });
-  var tabBtns = tabs.querySelectorAll('button');
-  function go(i) {
-    i = Math.max(0, Math.min(pages.length - 1, i));
-    if (i === cur) return;
-    var from = cur, fwd = i > from, steps = Math.abs(i - from);
-    cur = i;
-    pages.forEach(function (p, k) {
-      // pages between the old and the new one turn one after another
-      var order = fwd ? k - from : from - 1 - k;
-      p.style.transitionDelay = (order >= 0 && order < steps ? order * 110 : 0) + 'ms';
-      p.classList.toggle('turned', k < cur);
-      p.setAttribute('aria-hidden', k === cur ? 'false' : 'true');
-    });
-    stage.classList.add('flipping');
-    clearTimeout(timer);
-    timer = setTimeout(function () { stage.classList.remove('flipping'); }, 1000 + steps * 110);
-    sync();
-  }
-  function sync() {
-    curEl.textContent = pad(cur + 1);
-    prev.disabled = eprev.disabled = cur === 0;
-    next.disabled = enext.disabled = cur === pages.length - 1;
-    tabBtns.forEach(function (b, k) { b.classList.toggle('on', k === cur); });
-  }
-  [prev, eprev].forEach(function (b) { b.addEventListener('click', function () { go(cur - 1); }); });
-  [next, enext].forEach(function (b) { b.addEventListener('click', function () { go(cur + 1); }); });
+  var index = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+  var sync = function () {
+    var i = index();
+    cur.textContent = pad(i + 1);
+    prev.disabled = eprev.disabled = i === 0;
+    next.disabled = enext.disabled = i === pages.length - 1;
+    tabs.querySelectorAll('button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+  };
+  var eprev = document.getElementById('eprev'), enext = document.getElementById('enext');
+  [prev, eprev].forEach(function (b) { b.addEventListener('click', function () { go(index() - 1); }); });
+  [next, enext].forEach(function (b) { b.addEventListener('click', function () { go(index() + 1); }); });
+  track.addEventListener('scroll', function () { requestAnimationFrame(sync); });
+  window.addEventListener('resize', sync);
   document.addEventListener('keydown', function (e) {
     var r = track.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
-    if (e.key === 'ArrowRight') go(cur + 1);
-    if (e.key === 'ArrowLeft') go(cur - 1);
+    if (e.key === 'ArrowRight') go(Math.min(index() + 1, pages.length - 1));
+    if (e.key === 'ArrowLeft') go(Math.max(index() - 1, 0));
   });
-  // swipe on touch screens
-  var sx = null, sy = null;
-  track.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  track.addEventListener('touchend', function (e) {
-    if (sx === null) return;
-    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1));
-    sx = null;
-  }, { passive: true });
   // click a thumbnail to swap it with the main picture
   track.querySelectorAll('figure.th').forEach(function (f) {
     f.addEventListener('click', function () {
       var m = f.closest('.media').querySelector('figure.main');
-      var a = m.querySelector('img'), b = f.querySelector('img');
-      var t = a.src, u = a.alt; a.src = b.src; a.alt = b.alt; b.src = t; b.alt = u;
-      var c = m.querySelector('figcaption'), d = f.querySelector('figcaption');
-      t = c.textContent; c.textContent = d.textContent; d.textContent = t;
+      ['img', 'figcaption'].forEach(function (s) {
+        var a = m.querySelector(s), b = f.querySelector(s);
+        if (s === 'img') { var t = a.src, u = a.alt; a.src = b.src; a.alt = b.alt; b.src = t; b.alt = u; }
+        else { var c = a.textContent; a.textContent = b.textContent; b.textContent = c; }
+      });
     });
   });
-  window.__go = go;
   sync();
 })();
 </script>
