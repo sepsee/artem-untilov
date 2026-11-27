@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artem Untilov - Lead / Senior Game Designer</title>
+<meta name="description" content="Game designer with 7+ years in commercial game development: systems, economy, balance, level design, LiveOps. Resume and portfolio.">
+<meta property="og:title" content="Artem Untilov - Lead / Senior Game Designer">
+<meta property="og:description" content="Resume and portfolio: live F2P mobile shooters, Web3 titles and an own PC title on Steam.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root { --paper:#f2eee5; --ink:#111; --muted:#4a463f; --acc:#ff4a1c; --acc-dark:#c9340c; --rule:#b9b3a6; --pad: clamp(18px, 5vw, 56px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Space Grotesk','Segoe UI',sans-serif; font-size: 17px; line-height: 1.5; color: #151412; background: var(--paper); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+.black { background: var(--ink); color: var(--paper); }
+
+/* nav */
+nav { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 3px solid var(--ink); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 54px; }
+nav .logo { font-family: 'Archivo Black',sans-serif; text-transform: uppercase; text-decoration: none; letter-spacing: -.02em; font-size: 18px; white-space: nowrap; }
+nav .logo span { color: var(--acc); }
+nav .links { display: flex; gap: clamp(12px, 2.4vw, 28px); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+nav .links a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav .links a:hover { border-color: var(--acc); }
+
+/* hero */
+.hero { padding: clamp(28px, 6vw, 64px) 0 clamp(26px, 5vw, 48px); }
+.hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: clamp(20px, 5vw, 64px); align-items: center; }
+h1 { font-family: 'Archivo Black','Impact',sans-serif; font-size: clamp(54px, 13vw, 148px); line-height: .86; text-transform: uppercase; letter-spacing: -.04em; color: var(--ink); }
+h1 span { display: block; }
+h1 span + span { color: var(--acc); margin-left: .32em; }
+.tags { margin-top: 22px; font-weight: 700; font-size: clamp(12px, 1.5vw, 15px); letter-spacing: .08em; text-transform: uppercase; }
+.cta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; font-weight: 700; font-size: 15px; text-decoration: none; padding: 11px 20px; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); transition: transform .12s, box-shadow .12s; }
+.btn:hover { transform: translate(-3px,-3px); box-shadow: 5px 5px 0 var(--acc); }
+.btn.fill { background: var(--ink); color: var(--paper); }
+.avatar { position: relative; width: clamp(150px, 22vw, 270px); aspect-ratio: 29 / 31; margin-right: 14px; }
+.avatar::before { content:""; position: absolute; inset: 14px -14px -14px 14px; background: var(--acc); }
+.avatar img { position: relative; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); border: 3px solid var(--ink); }
+
+/* bar */
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-top: 16px; padding-bottom: 16px; }
+.role { background: var(--acc); color: var(--ink); font-family: 'Archivo Black',sans-serif; text-transform: uppercase; font-size: clamp(16px, 2.2vw, 22px); padding: 5px 14px; white-space: nowrap; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 30px; }
+.stat { display: flex; align-items: baseline; gap: 8px; }
+.stat b { font-family: 'Archivo Black',sans-serif; font-size: 28px; color: var(--acc); line-height: 1; }
+.stat span { font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #fff; }
+
+/* sections */
+section { padding-top: clamp(34px, 6vw, 64px); scroll-margin-top: 56px; }
+.label { border-top: 4px solid var(--ink); padding-top: 10px; margin-bottom: clamp(16px, 3vw, 28px); display: flex; align-items: baseline; gap: 12px; }
+.label i { font-style: normal; font-family: 'Archivo Black',sans-serif; font-size: clamp(30px, 5vw, 46px); line-height: 1; color: var(--acc); }
+.label h2 { font-weight: 700; font-size: clamp(15px, 2vw, 19px); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.summary { font-size: clamp(19px, 2.5vw, 27px); line-height: 1.4; font-weight: 500; color: var(--ink); max-width: 30em; }
+
+/* portfolio */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 3vw, 32px); }
+.card { border: 3px solid var(--ink); background: #fbf8f1; display: flex; flex-direction: column; }
+.card .pic { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 3px solid var(--ink); position: relative; background: var(--ink); }
+.card .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.card:hover .pic img { transform: scale(1.04); }
+.card .pic.type { display: flex; align-items: flex-end; padding: 18px 20px; }
+.card .pic.type.acc { background: var(--acc); }
+.card .pic.type b { font-family: 'Archivo Black',sans-serif; text-transform: uppercase; font-size: clamp(30px, 5.4vw, 60px); line-height: .9; letter-spacing: -.03em; color: var(--paper); }
+.card .pic.type.acc b { color: var(--ink); }
+.card .txt { padding: 18px 20px 22px; flex: 1; }
+.card .kicker { font-weight: 700; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc-dark); }
+.card h3 { font-family: 'Archivo Black',sans-serif; text-transform: uppercase; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.05; letter-spacing: -.01em; margin-top: 6px; color: var(--ink); }
+.card .who { display: inline-block; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 14px; padding: 2px 9px; margin-top: 10px; }
+.card p { margin-top: 10px; color: var(--muted); font-size: 16px; }
+.card ul { margin-top: 12px; }
+li { position: relative; padding-left: 24px; margin-bottom: 6px; }
+li::before { content: "\2192"; position: absolute; left: 0; color: var(--acc); font-weight: 700; }
+
+/* experience */
+.job { display: grid; grid-template-columns: 190px 1fr; column-gap: 28px; padding: 18px 0; border-top: 1px solid var(--rule); }
+.job:first-of-type { border-top: 0; padding-top: 0; }
+.when b { display: block; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.when span { display: block; color: var(--muted); font-size: 15px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.company { font-family: 'Archivo Black',sans-serif; font-size: clamp(21px, 2.6vw, 27px); text-transform: uppercase; color: var(--ink); line-height: 1.1; }
+.ctag { color: var(--muted); font-weight: 500; font-size: 15.5px; }
+.title { background: var(--ink); color: var(--paper); font-weight: 700; padding: 2px 9px; font-size: 14.5px; }
+.meta { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
+.roles { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 30px; }
+.roles b { color: var(--ink); } .roles span { color: var(--muted); font-size: 15px; margin-left: 6px; }
+.job ul { margin-top: 10px; columns: 2; column-gap: 32px; }
+.job li { break-inside: avoid; }
+
+/* footer */
+footer { margin-top: clamp(40px, 7vw, 76px); padding: clamp(30px, 5vw, 52px) 0 28px; scroll-margin-top: 56px; }
+footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: clamp(22px, 4vw, 48px); }
+footer h2 { font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #ff8a66; margin-bottom: 12px; }
+.sg { margin-bottom: 8px; color: #fff; font-size: 16px; } .sg b { color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chips span { font-size: 15px; font-weight: 500; padding: 3px 10px; border: 1px solid #a9a397; color: #fff; }
+.edu { color: #fff; font-weight: 700; } .edu span { color: #ff8a66; margin-left: 8px; white-space: nowrap; }
+.school { margin-top: 8px; font-size: 15px; color: #ece8df; }
+.contact { margin-top: clamp(28px, 5vw, 48px); padding-top: 22px; border-top: 1px solid #55514a; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+.contact .big { font-family: 'Archivo Black',sans-serif; text-transform: uppercase; font-size: clamp(26px, 4.6vw, 46px); line-height: 1; letter-spacing: -.02em; }
+.contact .big span { color: var(--acc); }
+.contact .cta { margin-top: 0; }
+footer .btn { border-color: var(--paper); background: var(--ink); color: var(--paper); }
+footer .btn.fill { background: var(--acc); border-color: var(--acc); color: var(--ink); }
+footer .btn:hover { box-shadow: 5px 5px 0 var(--paper); }
+.fine { margin-top: 26px; font-size: 13.5px; color: #a9a397; }
+
+@media (max-width: 820px) {
+  .cards { grid-template-columns: 1fr; }
+  .job { grid-template-columns: 1fr; row-gap: 6px; }
+  .when { display: flex; gap: 12px; align-items: baseline; }
+  footer .cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  nav .links a.opt { display: none; }
+  .hero .wrap { grid-template-columns: 1fr; }
+  .avatar { order: -1; width: 132px; }
+  .job ul { columns: 1; }
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">Artem <span>Untilov</span></a>
+  <div class="links">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#experience">Experience</a>
+    <a class="opt" href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1><span>Artem</span><span>Untilov</span></h1>
+    <div class="tags">Systems &amp; economy design / F2P / LiveOps / Mobile &amp; PC</div>
+    <div class="cta">
+      <a class="btn fill" href="Artem_Untilov_Resume.pdf" download>Download CV (PDF)</a>
+      <a class="btn" href="https://t.me/unv_art">Telegram</a>
+      <a class="btn" href="https://www.linkedin.com/in/artem-untilov-b65918187/">LinkedIn</a>
+    </div>
+  </div>
+  <div class="avatar"><img src="img/avatar.jpg" alt="Artem Untilov"></div>
+</div></header>
+
+<div class="bar black"><div class="wrap">
+  <div class="role">Lead / Senior Game Designer</div>
+  <div class="stats">
+    <div class="stat"><b>7+</b><span>years in game development</span></div>
+    <div class="stat"><b>2</b><span>lead designer roles</span></div>
+    <div class="stat"><b>1</b><span>own title on Steam</span></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<section id="profile">
+  <div class="label"><i>01</i><h2>Profile</h2></div>
+  <p class="summary">Game designer with 7+ years in commercial game development, including two lead roles. Generalist across systems, economy, balance, level design and UI/UX, with a strong documentation habit. Worked on live F2P mobile shooters and Web3 titles and, in parallel, has been producing his own PC title for two years, from concept to a public Steam page.</p>
+</section>
+
+<section id="portfolio">
+  <div class="label"><i>02</i><h2>Portfolio</h2></div>
+  <div class="cards">
+
+    <article class="card">
+      <div class="pic"><img src="img/jailbreak.jpg" alt="JAILBREAK: prisoners escaping while a guard chases them"></div>
+      <div class="txt">
+        <div class="kicker">Own product · PC, Steam · 2024 – Present</div>
+        <h3>Jailbreak</h3>
+        <div class="who">Producer &amp; Game Designer</div>
+        <p>Asymmetric PvP prison escape: prisoners loot, craft and scheme, the guard shuts it down.</p>
+        <ul>
+          <li>Product end to end: vision, scope and priorities, from concept to a public Steam page</li>
+          <li>Meta economy: three currencies, seasonal reward deck, skin rarities and store packs</li>
+          <li>Balance of the asymmetric sides: guard income, ability and consumable prices, match scoring</li>
+          <li>Hands-on content in Unity: skin pipeline, in-game hints, localization into 27 languages</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="pic"><img src="img/shooters.jpg" alt="Characters from the Edkon Games mobile shooters"></div>
+      <div class="txt">
+        <div class="kicker">Edkon Games · Live F2P mobile shooters · 2025 – 2026</div>
+        <h3>Modern Ops · Tactical Ops · Contra Guns</h3>
+        <div class="who">Senior Game Designer</div>
+        <p>Three live multiplayer shooters with a shared economy and LiveOps approach.</p>
+        <ul>
+          <li>Economy rework and a new store offer lineup across the three titles</li>
+          <li>LiveOps progression: battle pass seasons, chain quests and killstreak upgrades</li>
+          <li>Tutorial funnels mapped into step lists for analytics events</li>
+          <li>Brief for a set of 15 playable ad templates for user acquisition</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="pic type acc"><b>Web3<br>titles</b></div>
+      <div class="txt">
+        <div class="kicker">Comet Space · Web3 game development · 2024 – 2025</div>
+        <h3>Game design lead</h3>
+        <div class="who">Lead / Senior Game Designer</div>
+        <ul>
+          <li>Design team lead: planning and review</li>
+          <li>Writing and reviewing documentation</li>
+          <li>Economy, balance and progression design</li>
+          <li>LiveOps content planning</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="pic type"><b>Magic<br>Craft</b></div>
+      <div class="txt">
+        <div class="kicker">DALS.Games · 2019 – 2023</div>
+        <h3>MagicCraft · College Love Game</h3>
+        <div class="who">Lead Game Designer</div>
+        <ul>
+          <li>Design team lead: hiring and mentoring</li>
+          <li>Writing and reviewing documentation</li>
+          <li>Design of locations, characters and abilities</li>
+          <li>Level design, economy and balance</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="label"><i>03</i><h2>Experience</h2></div>
+
+  <div class="job">
+    <div class="when"><b>Jan 2026 – Present</b><span>Outsourcing</span></div>
+    <div>
+      <div class="head"><span class="company">Mind Studios Games</span><span class="ctag">Game development outsourcing</span><span class="title">Senior Game Designer</span></div>
+      <div class="meta">Client projects across genres and platforms</div>
+      <ul><li>Game design documentation</li><li>Game systems, features and mechanics</li><li>Economy, balance and progression design</li><li>Work with clients and production teams</li></ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when"><b>2024 – Present</b><span>Own product</span></div>
+    <div>
+      <div class="head"><span class="company">Jailbreak</span><span class="ctag">PC, Steam</span><span class="title">Producer &amp; Game Designer</span></div>
+      <div class="meta">Asymmetric PvP prison escape: prisoners loot, craft and scheme, the guard shuts it down</div>
+      <ul><li>Product vision, roadmap and prioritization</li><li>Core gameplay design and documentation</li><li>Design of locations, characters and abilities</li><li>Economy, monetization and balance</li></ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when"><b>Sep 2025 – Sep 2026</b><span>1 yr 1 mo</span></div>
+    <div>
+      <div class="head"><span class="company">Edkon Games</span><span class="title">Senior Game Designer</span></div>
+      <div class="meta">Modern Ops, Tactical Ops, Contra Guns (live F2P mobile shooters) · Mannheim, Germany · Remote</div>
+      <ul><li>Game design documentation</li><li>Economy and monetization design</li><li>LiveOps: events, seasons and quests</li><li>Onboarding and analytics requirements</li></ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when"><b>May 2024 – Sep 2025</b><span>1 yr 5 mo</span></div>
+    <div>
+      <div class="head"><span class="company">Comet Space</span><span class="ctag">Web3 game development</span></div>
+      <div class="meta">Remote</div>
+      <div class="roles"><div><b>Lead Game Designer</b><span>May 2025 – Sep 2025</span></div><div><b>Senior Game Designer</b><span>May 2024 – May 2025</span></div></div>
+      <ul><li>Design team lead: planning and review</li><li>Writing and reviewing documentation</li><li>Economy, balance and progression design</li><li>LiveOps content planning</li></ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when"><b>Aug 2019 – Aug 2023</b><span>4 yr 1 mo</span></div>
+    <div>
+      <div class="head"><span class="company">DALS.Games</span></div>
+      <div class="meta">MagicCraft, College Love Game · Odesa, Ukraine</div>
+      <div class="roles"><div><b>Lead Game Designer</b><span>Jun 2021 – Aug 2023</span></div><div><b>Game Designer</b><span>Aug 2019 – May 2021</span></div></div>
+      <ul><li>Design team lead: hiring and mentoring</li><li>Writing and reviewing documentation</li><li>Design of locations, characters and abilities</li><li>Level design, economy and balance</li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="black" id="skills"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h2>Skills</h2>
+      <div class="sg"><b>Game design:</b> GDD writing, Economy design, Game balance, Level design, UI/UX design, Competitive analysis, Analytics</div>
+      <div class="sg"><b>Leadership:</b> Recruiting, Onboarding, Mentoring, Planning, GDD supervision</div>
+      <div class="sg"><b>Soft skills:</b> Communication, Teamwork, Problem solving, Creativity</div>
+    </div>
+    <div>
+      <h2>Tools</h2>
+      <div class="chips"><span>Jira</span><span>Confluence</span><span>Figma</span><span>Unity</span><span>Git</span><span>Google Sheets</span><span>Excel</span><span>ChatGPT</span><span>Claude</span></div>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <div class="edu">MSc, Enterprise Economics<span>2018 – 2020</span></div>
+      <div class="edu">BSc, Enterprise Economics<span>2014 – 2018</span></div>
+      <div class="school">Odesa State Academy of Civil Engineering and Architecture</div>
+    </div>
+  </div>
+
+  <div class="contact" id="contact">
+    <div class="big">Let's <span>talk</span></div>
+    <div class="cta">
+      <a class="btn fill" href="mailto:artem_gd@icloud.com">artem_gd@icloud.com</a>
+      <a class="btn" href="https://t.me/unv_art">Telegram @unv_art</a>
+      <a class="btn" href="https://www.linkedin.com/in/artem-untilov-b65918187/">LinkedIn</a>
+    </div>
+  </div>
+  <div class="fine">Mannheim, Germany · Open to remote work</div>
+</div></footer>
+
+</body>
+</html>
